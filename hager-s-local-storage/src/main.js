@@ -7,13 +7,22 @@ let items = ["???!!!"];
 const showItems = () => {
   // loop though items and stick each array element into an <li>
   // use array.map()!
+  const htmlSnip = items.map(item => `<li>${item}</li>`.join("");)
   // update the innerHTML of the <ol> already on the page
+  document.querySelector("ol").innerHTML = htmlSnip;
 };
 
 // II. declare and implement addItem(str)
 // - this will add `str` to the `items` array (so long as `str` is length greater than 0)
 const addItem = str => {
-
+  // add non-empty strings
+  if (str.trim().length > 0) {
+    items.push(str.trim());
+    // display
+    showItems();
+    // save array
+    storage.writeToLocalStorage("items", items);
+  }
 };
 
 
