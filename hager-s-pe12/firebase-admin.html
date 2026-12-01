@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>Firebase Admin</title>
+</head>
+<body>
+    <h1>High Scores</h1>
+    <ul id="scoresList"><li>No data yet!</li></ul>
+
+    <script type="module">
+    /* #1 - The Firebase setup code goes here  - both imports, `firebaseConfig` and `app` */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyB1tGyqH0xzEhVbq_LlZBi_D-y79CvQgnE",
+        authDomain: "high-scores-ed373.firebaseapp.com",
+        databaseURL: "https://high-scores-ed373-default-rtdb.firebaseio.com",
+        projectId: "high-scores-ed373",
+        storageBucket: "high-scores-ed373.firebasestorage.app",
+        messagingSenderId: "187582353312",
+        appId: "1:187582353312:web:7bc7ce58deba805860dec5"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    console.log(app); // make sure firebase is loaded
+	
+    // #2 NEW STUFF
+    const db = getDatabase();
+    const scoresRef = ref(db, 'scores');
+
+    const scoresChanged = (snapshot) => {
+        const scoresList = document.getElementById("scoresList");
+
+        // clear the old list
+        scoresList.innerHTML = "";
+
+        snapshot.forEach(score => {
+
+            const childKey = score.key;
+            const childData = score.val();
+
+            console.log(childKey, childData);
+
+            // create a new list item
+            const li = document.createElement("li");
+            // display userId, game and score
+            li.innerText = `${childData.userId} played ${childData.game} and scored ${childData.score}`;
+            // add list item to the page
+            scoresList.appendChild(li);
+
+        });
+
+        // show message if there are no scores
+        if (!snapshot.exists()) {
+            scoresList.innerHTML = "<li>No data yet!</li>";
+        }
+    }
+
+    onValue(scoresRef,scoresChanged);
+    </script>
+</body>
+</html>

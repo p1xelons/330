@@ -78,7 +78,15 @@ clickMeButton.onclick = _ => {
 
 saveScoreButton.onclick = _ => {
   writeHighScoreData(nameField.value,"Clicktastic",score);
-};	
+};
+
+const writeHighScoreData2 = (userId, game, score) => {
+  const db = getDatabase();
+  set(ref(db, 'scores2/' + userId), {
+    game,
+    score
+  });
+};
 
 </script>
 
