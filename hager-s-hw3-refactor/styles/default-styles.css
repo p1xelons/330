@@ -1,53 +1,97 @@
-body { 
+/* Green palette (from the original visualizer gradient):
+   #59be4a  #348e3c  #1a5b14  #0c2f0a  #050e10 */
+
+html, body {
     margin: 0;
-    color: #e9e4f5; 
-    font-family: "Trebuchet MS", system-ui, sans-serif; 
+    background: #1a5b14;
+    color: #e8f5e4;
+    font-family: "Trebuchet MS", system-ui, sans-serif;
 }
 
-main { 
-    max-width: 800px; 
-    margin: 1rem auto; 
-    padding: 0 1rem; 
+/* navbar */
+.navbar,
+.navbar-menu {
+    background: #050e10;
 }
 
-canvas { 
-    width: 100%; 
-    height: auto; 
-    display: block; 
-    background: #0d0a14; 
-    border-radius: 6px; 
+.navbar-item,
+.navbar-link {
+    color: #e8f5e4;
 }
 
-/* button css */
-
-#controls { 
-    display: flex; 
-    flex-wrap: wrap; 
-    gap: .6rem; 
-    align-items: center; 
-    margin-top: .8rem; 
+a.navbar-item:hover,
+a.navbar-item:focus {
+    background: #0c2f0a;
+    color: #59be4a;
 }
 
-button { 
-    font: inherit; 
-    padding: .5rem 1.1rem; 
-    border: 0; 
-    border-radius: 4px; 
-    background: #ffb347; 
-    color: #1a1020; 
-    cursor: pointer; 
+.navbar-burger {
+    color: #59be4a;
 }
 
-button:disabled { 
-    opacity: .4; 
-    cursor: default; 
+.navbar-burger:hover {
+    background: #0c2f0a;
 }
 
-button:focus-visible { 
-    outline: 3px solid #7fe3d4; 
-    outline-offset: 2px; 
+.navbar-item .fa-music {
+    color: #59be4a;
 }
 
-#status { 
-    font-size: .9rem; opacity: .75; 
+/* app page and buttons */
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #050e10;
+    border-radius: 6px;
+}
+
+#controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+    margin-top: .8rem;
+}
+
+button {
+    font: inherit;
+    padding: .5rem 1.1rem;
+    border: 0;
+    border-radius: 4px;
+    background: #59be4a;
+    color: #050e10;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #bff0b4;
+    outline-offset: 2px;
+}
+
+#status {
+    font-size: .9rem;
+    opacity: .85;
+}
+
+/* about page stuff */
+.about-card {
+    background: #0c2f0a;
+    border-radius: 8px;
+    color: #e8f5e4;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .4);
+}
+
+.about-card .title { color: #fff; }
+.about-card .subtitle { color: #bff0b4; }
+.about-card a { color: #59be4a; }
+
+.column img {
+    border-radius: 6px;
+    width: 100%;
 }

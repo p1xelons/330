@@ -1,67 +1,58 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About the Visualizer</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="./styles/default-styles.css" type="text/css" rel="stylesheet" />
+  <title>About the Pitch Visualizer</title>
 </head>
 <body>
-  <nav class="navbar is-white has-shadow">
-    <!-- logo / brand -->
+  <nav class="navbar has-shadow" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
-      <a class="navbar-item" href="home.html">
-        <i class="fas fa-hotdog"></i>
+      <a class="navbar-item" href="index.html" aria-label="Pitch Visualizer home">
+        <i class="fas fa-music"></i>
       </a>
-      <a class="navbar-burger" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
+      <a class="navbar-burger" id="burger" role="button" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </a>
     </div>
-  
     <div class="navbar-menu" id="nav-links">
-      <!-- right links -->
-       <div class="navbar-start">
-        <a class="navbar-item">
-          Home
-        </a>
-        
-        <a class="navbar-item is-hoverable" href="app.html">
-          App
-        </a>
-
-	      <a class="navbar-item is-hoverable" href="favorites.html">
-		      Favorites
-	      </a>
-
-	      <a class="navbar-item is-hoverable" href="documentation.html">
-		      Documentation
-	      </a>
-      </div> <!-- end navbar-start -->
-    </div>
-
-  </nav>
-
-  <!-- product info -->
-   <div class="columns is-vcentered">
-    <div class="column">  
-      <div class="hero is-large is-primary p-2">
-        <div class="hero-head">
-          <p class="title">
-            Hotdog Finder
-          </p>
-          <p class="subtitle">
-            Your first stop for hotdogs!
-          </p>
-          <img class="p-3" style="float:right;width:50%" src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Hotdog_-_Evan_Swigart.jpg" alt="dog">
-        </div>
-        <div class="hero-footer">Contact: ace.coder@rit.edu</div>
+      <div class="navbar-start">
+        <a class="navbar-item" href="index.html">App</a>
+        <a class="navbar-item has-text-weight-bold" href="about.html">About</a>
       </div>
     </div>
-  </div>
-
-  <script src="index.js"></script>
+  </nav>
+  <section class="section">
+    <div class="container">
+      <div class="about-card p-5">
+        <h1 class="title is-2">Pitch Visualizer!</h1>
+        <p class="subtitle">See notes you sing, hum, or play.</p>
+        <div class="columns is-vcentered">
+          <div class="column is-half">
+            <p class="mb-3">
+              This web app listens to your microphone using the Web Audio API and finds the
+              strongest frequency in the sound. It converts that frequency to the nearest musical
+              note, and displays it in a fun way.
+            </p>
+            <p>
+              Each of the 12 note names has its own color, and the bars along the bottom show the
+              live frequency spectrum. Note detection is a simplified classroom approximation, so
+              it works best with a single clear tone.
+            </p>
+          </div>
+          <div class="column is-half">
+            <img src="media/wave-square.svg" alt="Illustration of a wave sequence">
+          </div>
+        </div>
+        <p class="mt-4"><i class="fas fa-envelope"></i> Contact: <a href="mailto:your.name@rit.edu">sah3461@rit.edu</a></p>
+      </div>
+    </div>
+  </section>
+  <script src="./src/hamburger.js"></script>
 </body>
 </html>

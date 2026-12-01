@@ -1,21 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pitch Visualizer</title>
-  <link href="./styles/default-styles.css" type="text/css" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="./styles/default-styles.css" type="text/css" rel="stylesheet" />
+  <title>Pitch Visualizer - App</title>
   <script src="./src/loader.js" type="module"></script>
 </head>
 <body>
-<main>
-  <canvas width="800" height="500"></canvas>
-  <div id="controls">
-    <button id="start-button">Start</button>
-    <button id="stop-button" disabled>Stop</button>
-    <button id="fs-button">Full Screen</button>
-    <span id="status">Press Start and allow microphone access.</span>
-  </div>
-</main>
+  <nav class="navbar has-shadow" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="index.html" aria-label="Pitch Visualizer home">
+        <i class="fas fa-music"></i>
+      </a>
+      <a class="navbar-burger" id="burger" role="button" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="navbar-menu" id="nav-links">
+      <div class="navbar-start">
+        <a class="navbar-item has-text-weight-bold" href="index.html">App</a>
+        <a class="navbar-item" href="about.html">About</a>
+      </div>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-10-desktop">
+          <canvas width="800" height="500"></canvas>
+          <div id="controls" class="field is-grouped is-grouped-multiline">
+            <button id="start-button">Start</button>
+            <button id="stop-button" disabled>Stop</button>
+            <button id="fs-button">Full Screen</button>
+            <span id="status">Press Start and allow microphone access.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="./src/hamburger.js"></script>
 </body>
 </html>
