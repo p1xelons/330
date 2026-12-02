@@ -1,25 +1,41 @@
-import * as utils from './utils.js';
+import * as utils from "./utils";
+import { DrawParams } from "./interfaces/drawParams.interface";
 
-let ctx, canvasWidth, canvasHeight, gradient;
-let echoes = [];
-let lastNote = "No note";
+interface Echo {
+  text: string;
+  hue: number;
+  x: number;
+  y: number;
+  age: number;
+}
 
-const BarCount = 64;
+let ctx: CanvasRenderingContext2D;
+let canvasWidth: number;
+let canvasHeight: number;
+let gradient: CanvasGradient;
+let echoes: Echo[] = [];
+let lastNote: string = "No note";
 
-const setupCanvas = (canvasElement) => {
-  ctx = canvasElement.getContext("2d");
+const BAR_COUNT = 64;
+
+const setupCanvas = (canvasElement: HTMLCanvasElement): void => {
+  ctx = canvasElement.getContext("2d") as CanvasRenderingContext2D;
   canvasWidth = canvasElement.width;
   canvasHeight = canvasElement.height;
   gradient = utils.getLinearGradient(ctx, 0, 0, 0, canvasHeight, [
-    { percent: 0, color: "#6BD189" },
-    { percent: 0.6, color: "#00B346" },
-    { percent: 1, color: "#006734" }
+    { percent: 0, color: "#59be4a" },
+    { percent: 0.25, color: "#348e3c" },
+    { percent: 0.5, color: "#1a5b14" },
+    { percent: 0.75, color: "#0c2f0a" },
+    { percent: 1, color: "#050e10" }
   ]);
   clear();
-}
+};
 
-const draw = ({ result, spectrum, running }) => {
+const draw = (params: DrawParams): void => {
+  const { result, spectrum, running } = params;
   const hasNote = running && result.note !== "No note";
+  const hue = (result.pitchClass ?? 0) * 30; // 12 pitch classes around the colour wheel
 
   // background
   ctx.save();
@@ -28,12 +44,12 @@ const draw = ({ result, spectrum, running }) => {
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
   ctx.restore();
 
-  // bars on bottom
-  if (running && spectrum) {
-    const barWidth = canvasWidth / BarCount;
+  // bars along the bottom
+  if (running && spectrum && spectrum.length > BAR_COUNT) {
+    const barWidth = canvasWidth / BAR_COUNT;
     ctx.save();
     ctx.fillStyle = utils.makeColor(255, 255, 255, 0.5);
-    for (let i = 0; i < BarCount; i++) {
+    for (let i = 0; i < BAR_COUNT; i++) {
       // spectrum is in dB (about -100 to -30), turn it into 0..1
       const level = Math.max(0, Math.min(1, (spectrum[i + 1] + 100) / 70));
       const barHeight = level * canvasHeight * 0.4;
@@ -42,11 +58,11 @@ const draw = ({ result, spectrum, running }) => {
     ctx.restore();
   }
 
-  // echo for note changes
+  // echoes for note changes
   if (hasNote && result.note !== lastNote) {
     echoes.push({
       text: result.note,
-      hue: result.pitchClass * 30,
+      hue,
       x: utils.getRandom(canvasWidth * 0.2, canvasWidth * 0.8),
       y: canvasHeight * 0.7,
       age: 0
@@ -81,7 +97,7 @@ const draw = ({ result, spectrum, running }) => {
     ctx.font = "24px sans-serif";
     ctx.fillText("Press Start", canvasWidth / 2, canvasHeight / 2);
   } else if (hasNote) {
-    ctx.fillStyle = `hsl(${result.pitchClass * 30},90%,70%)`;
+    ctx.fillStyle = `hsl(${hue},90%,70%)`;
     ctx.font = "bold 90px sans-serif";
     ctx.fillText(result.note, canvasWidth / 2, canvasHeight / 2);
   } else {
@@ -90,13 +106,13 @@ const draw = ({ result, spectrum, running }) => {
     ctx.fillText("listening...", canvasWidth / 2, canvasHeight / 2);
   }
   ctx.restore();
-}
+};
 
-const clear = () => {
+const clear = (): void => {
   echoes = [];
   lastNote = "No note";
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-}
+};
 
 export { setupCanvas, draw, clear };

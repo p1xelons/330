@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "ES6",
+    "moduleResolution": "bundler",
+    "lib": ["ES2015", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "types": [],
+    "ignoreDeprecations": "6.0",
+    "sourceMap": true
+  },
+  "include": ["src/**/*"]
+}
