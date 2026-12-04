@@ -1,5 +1,5 @@
 // I. Variables & constants
-const accessToken = "";
+const accessToken = "pk.eyJ1IjoicDF4ZWxvbnMiLCJhIjoiY213Y2Zrd200MDF5ejJ5cHYzNGFscHg3cSJ9.PeOrmQxuD4ZPBW4d5Vum9w";
 let map;
 
 // An example of how our GeoJSON is formatted
@@ -39,6 +39,30 @@ const initMap = (center) => {
 	map.addControl(new mapboxgl.NavigationControl({showCompass:false}));
 };
 
+const addMarker = (feature, className, clickHandler) => {
+	// marker is dic, class name is poi
+	const el = document.createElement(`div`);
+	el.className = className;
+	el.id = feature.id;
+
+	// html for popup
+	const html = `
+	<b>${feature.properties.title}</b>
+	<p>${feature.properties.address}</p>
+	<p>${feature.properties.phone}</p>
+	`;
+
+	// make marker and popup, add to map
+	const marker = new mapboxgl.Marker(el)
+		.setLngLat(feature.geometry.coordinates)
+		.setPopup(new mapboxgl.Popup({offset:10})
+		.setHTML(html))
+		.addTo(map);
+
+	// call when marker is clicked
+	el.addEventListener("click", () => clickHandler(marker._element.id));
+}
+
 
 // III. "public" - will be exported
 
@@ -60,4 +84,13 @@ const setPitchAndBearing = (pitch=0,bearing=0) => {
 	map.setBearing(bearing);
 };
 
-export { initMap, flyTo, setZoomLevel, setPitchAndBearing };
+const addMarkersToMap = (json, clickHandler) => {
+	geojson = json;
+
+	// loop through features
+	for (const feature of geojson.features){
+		addMarker(feature, "poi", clickHandler);
+	}
+}
+
+export { initMap, flyTo, setZoomLevel, setPitchAndBearing, addMarkersToMap };
